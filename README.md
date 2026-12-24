@@ -12,11 +12,11 @@ The repository intentionally keeps the local data-science pipeline and the dashb
 
 Use this repository as the single source of truth. The older empty `rocky-worlds-ddt` repo can be retired or archived after this repo is pushed.
 
-Cloud threads are a good fit for dashboard work because the UI uses committed mock JSON data and does not require Kaggle credentials. Local laptop sessions remain the best fit for authenticated Kaggle downloads, raw data inspection, and pipeline runs.
+Cloud threads are a good fit for dashboard work because the UI uses a committed summary of the real data. The pipeline also runs in a cloud thread whose environment allows `archive.stsci.edu`. Only Kaggle downloads need your own login.
 
 ## Python pipeline
 
-Create a virtual environment and install dependencies:
+Create a virtual environment (Python 3.11 or newer) and install dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -29,24 +29,36 @@ Initialize the data folders and manifest:
 .venv/bin/python phase1_setup_and_ingest.py --init
 ```
 
-Authenticate with Kaggle before downloading data:
+Download the public JWST data, check it, and update the dashboard summary:
+
+```bash
+.venv/bin/python phase1_setup_and_ingest.py --download
+.venv/bin/python phase1_setup_and_ingest.py --inventory --validate --scan --summary
+```
+
+No login is needed. The files come from the [Rocky Worlds page at MAST](https://archive.stsci.edu/hlsp/rocky-worlds): four real eclipses of GJ 3929 b and three of LHS 1140 b, each with the Rocky Worlds team's published depth.
+
+Some things to know about these files:
+
+- A few exposures have no flux, and the fourth GJ 3929 b eclipse has a 16-minute gap. The validation report lists both.
+- The first two LHS 1140 b visits contain a large brightening, modeled by the team and removed on the dashboard.
+- `rawFlux` is uncorrected. `cleanedFlux` has the team's noise model divided out, and is blank where they discarded data.
+
+The Kaggle challenge took entries until August 28, 2026. Its simulated LHS 1140 b data is separate from the MAST files. To fetch it, log in and choose the Kaggle source:
 
 ```bash
 mkdir -p .kaggle
 KAGGLE_CONFIG_DIR="$PWD/.kaggle" .venv/bin/kaggle auth login
+.venv/bin/python phase1_setup_and_ingest.py --download --source kaggle
 ```
 
-Download, inventory, validate, and scan raw files:
-
-```bash
-.venv/bin/python phase1_setup_and_ingest.py --download
-.venv/bin/python phase1_setup_and_ingest.py --inventory --validate --scan
-```
+Run the tests with `.venv/bin/python -m unittest discover tests`.
 
 Generated artifacts include:
 
 - `data/raw/inventory.csv`
 - `data/reports/validation_report.json`
+- `dashboard/src/data/rockyWorldsSummary.json`
 
 ## Dashboard
 
@@ -66,7 +78,7 @@ npm run dashboard:dev
 npm run dashboard:build
 ```
 
-The dashboard currently reads mock challenge data from `dashboard/src/data/rockyWorldsChallengeMock.json`. Replace or extend that file with exported pipeline summaries when the analysis outputs are ready.
+The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. This project does not fit its own yet.
 
 ## Cloud thread guidance
 

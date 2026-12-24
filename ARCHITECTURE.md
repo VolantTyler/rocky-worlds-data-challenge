@@ -26,7 +26,7 @@ The data pipeline follows this flow:
   - `manifest.json` — target metadata and expected columns
 - `dashboard/`
   - Vite + React + Tailwind static dashboard
-  - Mock or exported summary JSON for cloud-safe UI iteration
+  - Summary JSON exported by the pipeline for cloud-safe UI iteration
 - `docs/`
   - Collaboration and runbook notes
 

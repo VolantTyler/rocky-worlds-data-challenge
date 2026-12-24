@@ -1,7 +1,7 @@
 {
   "targets": {
     "GJ 3929 b": "Real JWST MIRI observations",
-    "LHS 1140 b": "Simulated JWST MIRI observations"
+    "LHS 1140 b": "Real JWST MIRI observations (the Kaggle files are simulated)"
   },
   "expected_content": {
     "GJ 3929 b": [

@@ -5,3 +5,4 @@ astropy
 emcee
 corner
 kaggle
+h5py
