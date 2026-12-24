@@ -340,6 +340,102 @@
       "bic": -178879.2
     },
     {
+      "ramp": "cubic",
+      "trim_hours": 0.5,
+      "detector_terms": true,
+      "depthPpm": 132.1,
+      "minusPpm": 32.3,
+      "plusPpm": 31.7,
+      "offsetMin": -18.1,
+      "offsetMinusMin": 4.7,
+      "offsetPlusMin": 4.8,
+      "bic": -205824.7
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 0.5,
+      "detector_terms": false,
+      "depthPpm": 129.8,
+      "minusPpm": 32.9,
+      "plusPpm": 32.2,
+      "offsetMin": -20.0,
+      "offsetMinusMin": 4.0,
+      "offsetPlusMin": 6.1,
+      "bic": -205913.4
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 0.75,
+      "detector_terms": true,
+      "depthPpm": 122.0,
+      "minusPpm": 30.3,
+      "plusPpm": 29.7,
+      "offsetMin": -16.9,
+      "offsetMinusMin": 5.8,
+      "offsetPlusMin": 3.8,
+      "bic": -196831.9
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 0.75,
+      "detector_terms": false,
+      "depthPpm": 119.3,
+      "minusPpm": 30.1,
+      "plusPpm": 29.4,
+      "offsetMin": -17.4,
+      "offsetMinusMin": 5.9,
+      "offsetPlusMin": 4.1,
+      "bic": -196923.3
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 1.0,
+      "detector_terms": true,
+      "depthPpm": 109.0,
+      "minusPpm": 31.1,
+      "plusPpm": 29.5,
+      "offsetMin": -15.7,
+      "offsetMinusMin": 6.1,
+      "offsetPlusMin": 3.2,
+      "bic": -187813.5
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 1.0,
+      "detector_terms": false,
+      "depthPpm": 102.4,
+      "minusPpm": 34.8,
+      "plusPpm": 31.1,
+      "offsetMin": -16.5,
+      "offsetMinusMin": 7.1,
+      "offsetPlusMin": 3.8,
+      "bic": -187908.1
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 1.25,
+      "detector_terms": true,
+      "depthPpm": 103.1,
+      "minusPpm": 41.3,
+      "plusPpm": 33.6,
+      "offsetMin": -15.8,
+      "offsetMinusMin": 6.9,
+      "offsetPlusMin": 3.7,
+      "bic": -178765.5
+    },
+    {
+      "ramp": "cubic",
+      "trim_hours": 1.25,
+      "detector_terms": false,
+      "depthPpm": 97.7,
+      "minusPpm": 43.7,
+      "plusPpm": 33.5,
+      "offsetMin": -15.9,
+      "offsetMinusMin": 7.4,
+      "offsetPlusMin": 3.9,
+      "bic": -178859.3
+    },
+    {
       "ramp": "exponential",
       "trim_hours": 0.5,
       "detector_terms": true,
@@ -462,6 +558,26 @@
       "typicalErrorPpm": 25.7,
       "withinError": 0.62,
       "timeWithin10Min": 0.99,
+      "trials": 200
+    }
+  ],
+  "cubicRecovery": [
+    {
+      "plantedPpm": 120,
+      "meanPpm": 93.8,
+      "spreadPpm": 77.3,
+      "typicalErrorPpm": 46.8,
+      "withinError": 0.57,
+      "timeWithin10Min": 0.84,
+      "trials": 200
+    },
+    {
+      "plantedPpm": 160,
+      "meanPpm": 147.5,
+      "spreadPpm": 62.3,
+      "typicalErrorPpm": 40.2,
+      "withinError": 0.56,
+      "timeWithin10Min": 0.95,
       "trials": 200
     }
   ]

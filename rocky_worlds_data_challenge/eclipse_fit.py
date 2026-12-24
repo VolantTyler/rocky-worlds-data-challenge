@@ -44,7 +44,7 @@ GAP_HOURS = 0.1
 class Recipe:
     """One way to correct the noise. The defaults are the main analysis."""
 
-    ramp: str = "exponential"  # linear, quadratic, exponential
+    ramp: str = "exponential"  # linear, quadratic, cubic, exponential
     trim_hours: float = 0.75  # settling time dropped from the start of each visit
     detector_terms: bool = True  # follow the star's position and width
     offsets_min: tuple[float, ...] = field(default=tuple(OFFSETS_MIN), repr=False)
@@ -124,8 +124,10 @@ def _baseline(segment: Segment, recipe: Recipe, keep: np.ndarray, ramp_hours: fl
     hours = (segment.time - segment.time[0])[keep] * 24
     x = 2 * (hours - hours[0]) / np.ptp(hours) - 1
     columns = [np.ones_like(x), x]
-    if recipe.ramp == "quadratic":
+    if recipe.ramp in ("quadratic", "cubic"):
         columns.append(x**2)
+    if recipe.ramp == "cubic":
+        columns.append(x**3)
     if recipe.ramp == "exponential":
         columns.append(np.exp(-(hours - hours[0]) / ramp_hours))
     if recipe.detector_terms:
@@ -328,7 +330,7 @@ def recipe_grid() -> list[Recipe]:
     """Return every combination of reasonable noise corrections."""
     return [
         Recipe(ramp, trim, detector)
-        for ramp in ("linear", "quadratic", "exponential")
+        for ramp in ("linear", "quadratic", "cubic", "exponential")
         for trim in (0.5, 0.75, 1.0, 1.25)
         for detector in (True, False)
     ]
@@ -356,6 +358,10 @@ def run_analysis(folder: Path | None = None, trials: int = 200) -> dict[str, obj
         ],
         "recipes": recipes,
         "recovery": recovery_test(segments, main, trials=trials),
+        # Connors et al. 2026 used a cubic baseline, so test that one the same way.
+        "cubicRecovery": recovery_test(
+            segments, fit(segments, Recipe("cubic")), Recipe("cubic"), depths=(120, 160), trials=trials
+        ),
     }
 
 

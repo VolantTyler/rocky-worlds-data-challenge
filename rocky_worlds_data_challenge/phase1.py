@@ -513,7 +513,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--inventory", action="store_true", help="Write deterministic data/raw/inventory.csv")
     parser.add_argument("--validate", action="store_true", help="Write data quality validation report")
     parser.add_argument(
-        "--fit", action="store_true", help="Measure the GJ 3929 b eclipse depth (about two minutes)"
+        "--fit", action="store_true", help="Measure the GJ 3929 b eclipse depth (about three minutes)"
     )
     parser.add_argument(
         "--summary", action="store_true", help="Write the dashboard summary from the MAST files"
