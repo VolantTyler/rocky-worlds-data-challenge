@@ -5,14 +5,14 @@ This repository is meant to support both local data work and cloud dashboard edi
 ## What works well in a cloud thread
 
 - Editing `dashboard/` React components, Tailwind classes, and layout.
-- Updating `dashboard/src/data/rockyWorldsChallengeMock.json` with committed mock or derived summary data.
+- Updating `dashboard/src/data/rockyWorldsSummary.json` by running the pipeline with `--summary`.
 - Running lightweight frontend checks after dependencies are installed.
 - Reviewing docs, architecture notes, and planned pipeline outputs.
 
 ## What should stay local unless cloud secrets are configured
 
 - Kaggle authentication.
-- Downloading raw challenge data.
+- Downloading the Kaggle challenge data. The public MAST data needs no login.
 - Inspecting private or large raw data files.
 - Running analysis steps that depend on uncommitted local data.
 
@@ -34,10 +34,10 @@ If a cloud environment blocks npm registry access with `403`, that is an environ
 
 ## Data handoff pattern
 
-The dashboard should consume committed, small summary files rather than raw Kaggle downloads. A future pipeline step can export a dashboard-ready JSON artifact such as:
+The dashboard reads a small committed file, `dashboard/src/data/rockyWorldsSummary.json`. Regenerate it from the public MAST files:
 
-```text
-data/processed/dashboard_summary.json
+```bash
+.venv/bin/python phase1_setup_and_ingest.py --download --summary
 ```
 
-Then the dashboard can either copy that artifact into `dashboard/src/data/` for static builds or fetch it from a hosted location later.
+This needs network access to `archive.stsci.edu`.

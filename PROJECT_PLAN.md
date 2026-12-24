@@ -56,12 +56,12 @@ Build a reproducible, science-focused analysis pipeline for the Rocky Worlds DDT
 - [ ] Build reproducible run command(s) for end-to-end execution
 - [ ] Generate final figures and concise result summary
 - [ ] Add environment lockfile and usage documentation
-- [ ] Export dashboard-ready summary JSON from processed pipeline outputs
+- [x] Export dashboard-ready summary JSON from processed pipeline outputs
 
 ### Phase 7 — Dashboard Integration (In Progress)
 - [x] Keep the React/Tailwind dashboard in the same repository as the pipeline
-- [x] Use committed mock JSON so cloud threads can edit the UI without Kaggle credentials
-- [ ] Replace mock dashboard data with generated pipeline summary artifacts
+- [x] Use committed summary JSON so cloud threads can edit the UI without Kaggle credentials
+- [x] Replace mock dashboard data with generated pipeline summary artifacts
 - [ ] Add deployment notes once the dashboard target is chosen
 
 ## Deliverables

@@ -1,9 +1,366 @@
 {
-  "generated_at_utc": "2026-06-02T15:29:19.292817+00:00",
+  "generated_at_utc": "2026-12-24T06:10:56.320221+00:00",
   "raw_dir": "data/raw",
-  "file_count": 0,
-  "files": [],
-  "notes": [
-    "No CSV/FITS files found under data/raw."
-  ]
+  "file_count": 7,
+  "files": [
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_gj3929b-ecl001_f1500w_v1.0.1_lc.h5",
+      "rows": 3387,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 12,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 3387,
+        "flux": 3375,
+        "flux_err": 3387
+      },
+      "ranges": {
+        "time": {
+          "min": 2460864.8343426,
+          "max": 2460865.0582641
+        },
+        "flux": {
+          "min": 0.9910789,
+          "max": 1.0039059
+        },
+        "flux_err": {
+          "min": 0.0007189,
+          "max": 0.0007726
+        }
+      },
+      "cadence": {
+        "median_delta": 6.610015407204628e-05,
+        "min_delta": 6.609968841075897e-05,
+        "max_delta": 6.620027124881744e-05
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 12 missing values"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_gj3929b-ecl002_f1500w_v1.0.1_lc.h5",
+      "rows": 3863,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 41,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 3863,
+        "flux": 3822,
+        "flux_err": 3863
+      },
+      "ranges": {
+        "time": {
+          "min": 2460888.3210348,
+          "max": 2460888.5764335
+        },
+        "flux": {
+          "min": 0.9546786,
+          "max": 1.0029101
+        },
+        "flux_err": {
+          "min": 0.0007121,
+          "max": 0.0007765
+        }
+      },
+      "cadence": {
+        "median_delta": 6.610015407204628e-05,
+        "min_delta": 6.609968841075897e-05,
+        "max_delta": 6.620027124881744e-05
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 41 missing values"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_gj3929b-ecl003_f1500w_v1.0.1_lc.h5",
+      "rows": 3891,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 48,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 3891,
+        "flux": 3843,
+        "flux_err": 3891
+      },
+      "ranges": {
+        "time": {
+          "min": 2461071.4576651,
+          "max": 2461071.7149449
+        },
+        "flux": {
+          "min": 0.9972501,
+          "max": 1.0028028
+        },
+        "flux_err": {
+          "min": 0.000641,
+          "max": 0.0007478
+        }
+      },
+      "cadence": {
+        "median_delta": 6.610015407204628e-05,
+        "min_delta": 6.609968841075897e-05,
+        "max_delta": 6.620027124881744e-05
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 48 missing values"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_gj3929b-ecl004_f1500w_v1.0.1_lc.h5",
+      "rows": 4617,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 23,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 4617,
+        "flux": 4594,
+        "flux_err": 4617
+      },
+      "ranges": {
+        "time": {
+          "min": 2461081.8745918,
+          "max": 2461082.1907698
+        },
+        "flux": {
+          "min": 0.997411,
+          "max": 1.0034557
+        },
+        "flux_err": {
+          "min": 0.0006989,
+          "max": 0.0007472
+        }
+      },
+      "cadence": {
+        "median_delta": 6.610015407204628e-05,
+        "min_delta": 6.609968841075897e-05,
+        "max_delta": 0.010947399772703648
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 23 missing values",
+        "time column contains 1 gap(s) over 10x the cadence"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_lhs1140b-ecl001_f1500w_v1.0.1_lc.h5",
+      "rows": 2192,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 130,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 2192,
+        "flux": 2062,
+        "flux_err": 2192
+      },
+      "ranges": {
+        "time": {
+          "min": 2461232.1548211,
+          "max": 2461232.5194445
+        },
+        "flux": {
+          "min": 0.997339,
+          "max": 1.0027084
+        },
+        "flux_err": {
+          "min": 0.0005954,
+          "max": 0.0006957
+        }
+      },
+      "cadence": {
+        "median_delta": 0.00016639987006783485,
+        "min_delta": 0.00016639987006783485,
+        "max_delta": 0.00016650045290589333
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 130 missing values"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_lhs1140b-ecl002_f1500w_v1.0_lc.h5",
+      "rows": 2192,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 55,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 2192,
+        "flux": 2137,
+        "flux_err": 2192
+      },
+      "ranges": {
+        "time": {
+          "min": 2461256.8503416,
+          "max": 2461257.2149581
+        },
+        "flux": {
+          "min": 0.9972465,
+          "max": 1.0030476
+        },
+        "flux_err": {
+          "min": 0.0006638,
+          "max": 0.0007319
+        }
+      },
+      "cadence": {
+        "median_delta": 0.00016639987006783485,
+        "min_delta": 0.00016639987006783485,
+        "max_delta": 0.00016650045290589333
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 55 missing values"
+      ]
+    },
+    {
+      "relative_path": "data/raw/mast/hlsp_rocky-worlds_jwst_miri_lhs1140b-ecl003_f1500w_v1.0_lc.h5",
+      "rows": 2192,
+      "columns": [
+        "time",
+        "flux",
+        "flux_err"
+      ],
+      "dtypes": {
+        "time": "float64",
+        "flux": "float64",
+        "flux_err": "float64"
+      },
+      "null_counts": {
+        "time": 0,
+        "flux": 3,
+        "flux_err": 0
+      },
+      "finite_counts": {
+        "time": 2192,
+        "flux": 2189,
+        "flux_err": 2192
+      },
+      "ranges": {
+        "time": {
+          "min": 2461355.8651925,
+          "max": 2461356.2297589
+        },
+        "flux": {
+          "min": 0.9971556,
+          "max": 1.002907
+        },
+        "flux_err": {
+          "min": 0.0007319,
+          "max": 0.0007448
+        }
+      },
+      "cadence": {
+        "median_delta": 0.00016639987006783485,
+        "min_delta": 0.0001662997528910637,
+        "max_delta": 0.00016640033572912216
+      },
+      "units": {
+        "time": "BJD_TDB",
+        "flux": "None (normalized)",
+        "flux_err": "None (normalized)"
+      },
+      "issues": [
+        "flux: 3 missing values"
+      ]
+    }
+  ],
+  "notes": []
 }
