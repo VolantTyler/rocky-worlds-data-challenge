@@ -1,0 +1,468 @@
+{
+  "target": "GJ 3929 b",
+  "method": "Shared depth and time, linear baseline with exponential ramp and detector terms",
+  "main": {
+    "depthPpm": 161.1,
+    "minusPpm": 27.1,
+    "plusPpm": 26.9,
+    "offsetMin": -15.6,
+    "offsetMinusMin": 5.4,
+    "offsetPlusMin": 2.7,
+    "bic": -196819.1,
+    "segments": [
+      {
+        "id": "ecl001",
+        "points": 2904,
+        "whitePpm": 771,
+        "noiseInflation": 1.1
+      },
+      {
+        "id": "ecl002",
+        "points": 3339,
+        "whitePpm": 775,
+        "noiseInflation": 1.69
+      },
+      {
+        "id": "ecl003",
+        "points": 3367,
+        "whitePpm": 739,
+        "noiseInflation": 1.14
+      },
+      {
+        "id": "ecl004",
+        "points": 2477,
+        "whitePpm": 760,
+        "noiseInflation": 1.09
+      },
+      {
+        "id": "ecl004",
+        "points": 1635,
+        "whitePpm": 742,
+        "noiseInflation": 1.52
+      }
+    ]
+  },
+  "timeCheck": [
+    {
+      "time": "circular orbit",
+      "offsetMin": 0,
+      "depthPpm": 96.0,
+      "deltaChi2": 23.7
+    },
+    {
+      "time": "MAST catalog",
+      "offsetMin": -14,
+      "depthPpm": 164.0,
+      "deltaChi2": 0.0
+    },
+    {
+      "time": "Connors et al. 2026",
+      "offsetMin": -54,
+      "depthPpm": 72.0,
+      "deltaChi2": 29.9
+    }
+  ],
+  "eachVisit": [
+    {
+      "id": "ecl001",
+      "depthPpm": 184.2,
+      "minusPpm": 50.7,
+      "plusPpm": 48.6,
+      "offsetMin": -29.1,
+      "offsetMinusMin": 5.6,
+      "offsetPlusMin": 13.0,
+      "bic": -41558.0
+    },
+    {
+      "id": "ecl002",
+      "depthPpm": 93.5,
+      "minusPpm": 273.0,
+      "plusPpm": 90.5,
+      "offsetMin": -26.2,
+      "offsetMinusMin": 34.4,
+      "offsetPlusMin": 94.2,
+      "bic": -47762.6
+    },
+    {
+      "id": "ecl003",
+      "depthPpm": 168.6,
+      "minusPpm": 45.4,
+      "plusPpm": 42.3,
+      "offsetMin": -13.5,
+      "offsetMinusMin": 6.3,
+      "offsetPlusMin": 3.1,
+      "bic": -48484.3
+    },
+    {
+      "id": "ecl004",
+      "depthPpm": 36.4,
+      "minusPpm": 158.5,
+      "plusPpm": 209.9,
+      "offsetMin": 1.1,
+      "offsetMinusMin": 30.9,
+      "offsetPlusMin": 63.8,
+      "bic": -59014.1
+    }
+  ],
+  "leaveOneOut": [
+    {
+      "without": "ecl001",
+      "depthPpm": 149.9,
+      "minusPpm": 34.9,
+      "plusPpm": 33.5,
+      "offsetMin": -14.9,
+      "offsetMinusMin": 5.9,
+      "offsetPlusMin": 3.7,
+      "bic": -155261.1
+    },
+    {
+      "without": "ecl002",
+      "depthPpm": 170.6,
+      "minusPpm": 30.2,
+      "plusPpm": 30.1,
+      "offsetMin": -14.8,
+      "offsetMinusMin": 4.3,
+      "offsetPlusMin": 2.4,
+      "bic": -149056.5
+    },
+    {
+      "without": "ecl003",
+      "depthPpm": 156.3,
+      "minusPpm": 38.3,
+      "plusPpm": 36.4,
+      "offsetMin": -27.5,
+      "offsetMinusMin": 4.2,
+      "offsetPlusMin": 11.8,
+      "bic": -148334.8
+    },
+    {
+      "without": "ecl004",
+      "depthPpm": 164.0,
+      "minusPpm": 27.7,
+      "plusPpm": 27.6,
+      "offsetMin": -16.7,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 3.5,
+      "bic": -137805.0
+    }
+  ],
+  "recipes": [
+    {
+      "ramp": "linear",
+      "trim_hours": 0.5,
+      "detector_terms": true,
+      "depthPpm": 192.8,
+      "minusPpm": 30.8,
+      "plusPpm": 30.7,
+      "offsetMin": -14.6,
+      "offsetMinusMin": 5.0,
+      "offsetPlusMin": 2.6,
+      "bic": -205853.1
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 0.5,
+      "detector_terms": false,
+      "depthPpm": 190.0,
+      "minusPpm": 29.7,
+      "plusPpm": 29.7,
+      "offsetMin": -14.4,
+      "offsetMinusMin": 5.0,
+      "offsetPlusMin": 2.7,
+      "bic": -205945.9
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 0.75,
+      "detector_terms": true,
+      "depthPpm": 189.1,
+      "minusPpm": 31.5,
+      "plusPpm": 31.4,
+      "offsetMin": -14.6,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 2.8,
+      "bic": -196856.4
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 0.75,
+      "detector_terms": false,
+      "depthPpm": 182.2,
+      "minusPpm": 31.5,
+      "plusPpm": 31.4,
+      "offsetMin": -14.1,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 3.3,
+      "bic": -196947.3
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 1.0,
+      "detector_terms": true,
+      "depthPpm": 186.8,
+      "minusPpm": 29.7,
+      "plusPpm": 29.6,
+      "offsetMin": -14.4,
+      "offsetMinusMin": 4.8,
+      "offsetPlusMin": 2.6,
+      "bic": -187839.0
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 1.0,
+      "detector_terms": false,
+      "depthPpm": 180.4,
+      "minusPpm": 30.5,
+      "plusPpm": 30.4,
+      "offsetMin": -14.2,
+      "offsetMinusMin": 5.1,
+      "offsetPlusMin": 3.0,
+      "bic": -187934.0
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 1.25,
+      "detector_terms": true,
+      "depthPpm": 179.0,
+      "minusPpm": 30.3,
+      "plusPpm": 30.3,
+      "offsetMin": -14.5,
+      "offsetMinusMin": 4.6,
+      "offsetPlusMin": 2.5,
+      "bic": -178801.6
+    },
+    {
+      "ramp": "linear",
+      "trim_hours": 1.25,
+      "detector_terms": false,
+      "depthPpm": 182.3,
+      "minusPpm": 28.1,
+      "plusPpm": 28.0,
+      "offsetMin": -14.5,
+      "offsetMinusMin": 4.0,
+      "offsetPlusMin": 2.3,
+      "bic": -178896.3
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 0.5,
+      "detector_terms": true,
+      "depthPpm": 161.8,
+      "minusPpm": 29.6,
+      "plusPpm": 29.5,
+      "offsetMin": -14.9,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 2.7,
+      "bic": -205843.4
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 0.5,
+      "detector_terms": false,
+      "depthPpm": 156.8,
+      "minusPpm": 28.9,
+      "plusPpm": 28.9,
+      "offsetMin": -15.1,
+      "offsetMinusMin": 5.4,
+      "offsetPlusMin": 2.8,
+      "bic": -205932.5
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 0.75,
+      "detector_terms": true,
+      "depthPpm": 161.7,
+      "minusPpm": 28.6,
+      "plusPpm": 28.4,
+      "offsetMin": -15.9,
+      "offsetMinusMin": 5.3,
+      "offsetPlusMin": 2.9,
+      "bic": -196846.2
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 0.75,
+      "detector_terms": false,
+      "depthPpm": 155.9,
+      "minusPpm": 28.4,
+      "plusPpm": 28.1,
+      "offsetMin": -16.3,
+      "offsetMinusMin": 5.4,
+      "offsetPlusMin": 3.2,
+      "bic": -196939.9
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 1.0,
+      "detector_terms": true,
+      "depthPpm": 155.3,
+      "minusPpm": 27.8,
+      "plusPpm": 27.7,
+      "offsetMin": -15.4,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 2.8,
+      "bic": -187825.5
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 1.0,
+      "detector_terms": false,
+      "depthPpm": 150.5,
+      "minusPpm": 30.5,
+      "plusPpm": 29.7,
+      "offsetMin": -16.6,
+      "offsetMinusMin": 5.6,
+      "offsetPlusMin": 3.5,
+      "bic": -187923.2
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 1.25,
+      "detector_terms": true,
+      "depthPpm": 156.8,
+      "minusPpm": 28.8,
+      "plusPpm": 28.6,
+      "offsetMin": -15.4,
+      "offsetMinusMin": 5.3,
+      "offsetPlusMin": 2.5,
+      "bic": -178780.5
+    },
+    {
+      "ramp": "quadratic",
+      "trim_hours": 1.25,
+      "detector_terms": false,
+      "depthPpm": 152.1,
+      "minusPpm": 28.1,
+      "plusPpm": 27.9,
+      "offsetMin": -15.8,
+      "offsetMinusMin": 5.8,
+      "offsetPlusMin": 2.8,
+      "bic": -178879.2
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 0.5,
+      "detector_terms": true,
+      "depthPpm": 170.4,
+      "minusPpm": 31.1,
+      "plusPpm": 31.0,
+      "offsetMin": -15.8,
+      "offsetMinusMin": 5.4,
+      "offsetPlusMin": 3.2,
+      "bic": -205818.3
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 0.5,
+      "detector_terms": false,
+      "depthPpm": 166.3,
+      "minusPpm": 30.6,
+      "plusPpm": 30.5,
+      "offsetMin": -16.2,
+      "offsetMinusMin": 5.4,
+      "offsetPlusMin": 3.5,
+      "bic": -205904.3
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 0.75,
+      "detector_terms": true,
+      "depthPpm": 161.1,
+      "minusPpm": 27.1,
+      "plusPpm": 26.9,
+      "offsetMin": -15.6,
+      "offsetMinusMin": 5.4,
+      "offsetPlusMin": 2.7,
+      "bic": -196819.1
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 0.75,
+      "detector_terms": false,
+      "depthPpm": 157.6,
+      "minusPpm": 26.8,
+      "plusPpm": 26.7,
+      "offsetMin": -16.0,
+      "offsetMinusMin": 5.7,
+      "offsetPlusMin": 2.9,
+      "bic": -196907.6
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 1.0,
+      "detector_terms": true,
+      "depthPpm": 156.1,
+      "minusPpm": 26.0,
+      "plusPpm": 25.9,
+      "offsetMin": -14.6,
+      "offsetMinusMin": 4.1,
+      "offsetPlusMin": 2.1,
+      "bic": -187800.3
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 1.0,
+      "detector_terms": false,
+      "depthPpm": 152.4,
+      "minusPpm": 26.1,
+      "plusPpm": 25.9,
+      "offsetMin": -14.8,
+      "offsetMinusMin": 5.0,
+      "offsetPlusMin": 2.2,
+      "bic": -187891.6
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 1.25,
+      "detector_terms": true,
+      "depthPpm": 154.9,
+      "minusPpm": 27.9,
+      "plusPpm": 27.6,
+      "offsetMin": -14.6,
+      "offsetMinusMin": 4.0,
+      "offsetPlusMin": 2.1,
+      "bic": -178752.7
+    },
+    {
+      "ramp": "exponential",
+      "trim_hours": 1.25,
+      "detector_terms": false,
+      "depthPpm": 151.7,
+      "minusPpm": 28.4,
+      "plusPpm": 28.1,
+      "offsetMin": -14.9,
+      "offsetMinusMin": 5.2,
+      "offsetPlusMin": 2.3,
+      "bic": -178843.5
+    }
+  ],
+  "recovery": [
+    {
+      "plantedPpm": 0,
+      "meanPpm": 13.8,
+      "spreadPpm": 38.3,
+      "typicalErrorPpm": 43.9,
+      "withinError": 0.82,
+      "timeWithin10Min": 0.15,
+      "trials": 200
+    },
+    {
+      "plantedPpm": 100,
+      "meanPpm": 95.6,
+      "spreadPpm": 50.0,
+      "typicalErrorPpm": 35.7,
+      "withinError": 0.56,
+      "timeWithin10Min": 0.83,
+      "trials": 200
+    },
+    {
+      "plantedPpm": 160,
+      "meanPpm": 167.5,
+      "spreadPpm": 28.9,
+      "typicalErrorPpm": 25.7,
+      "withinError": 0.62,
+      "timeWithin10Min": 0.99,
+      "trials": 200
+    }
+  ]
+}

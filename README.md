@@ -60,6 +60,16 @@ Generated artifacts include:
 - `data/reports/validation_report.json`
 - `dashboard/src/data/rockyWorldsSummary.json`
 
+## Independent eclipse measurement
+
+```bash
+.venv/bin/python phase1_setup_and_ingest.py --fit --summary
+```
+
+`--fit` measures GJ 3929 b's eclipse depth from the uncorrected fluxes, without using the Rocky Worlds team's noise model. It writes `data/reports/gj3929b_eclipse_fit.json` and the figure below. See [docs/gj3929b-eclipse-fit.md](docs/gj3929b-eclipse-fit.md) for the method, results and limits.
+
+![Combined light curve and depth comparison](docs/figures/gj3929b-eclipse-fit.png)
+
 ## Dashboard
 
 The dashboard is isolated under `dashboard/` so cloud threads can make UI changes without touching local-only data credentials.
@@ -78,7 +88,7 @@ npm run dashboard:dev
 npm run dashboard:build
 ```
 
-The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. This project does not fit its own yet.
+The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. For GJ 3929 b it also shows this project's own measurement.
 
 ## Cloud thread guidance
 

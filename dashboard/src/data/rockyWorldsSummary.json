@@ -12,6 +12,10 @@
         "errorPpm": 18.6,
         "eclipseCount": 4
       },
+      "ownDepth": {
+        "ppm": 161.1,
+        "errorPpm": 27.1
+      },
       "eclipses": [
         {
           "id": "ecl001",
@@ -548,6 +552,7 @@
       "name": "LHS 1140 b",
       "hostStar": "LHS 1140",
       "combinedDepth": null,
+      "ownDepth": null,
       "eclipses": [
         {
           "id": "ecl001",

@@ -43,9 +43,9 @@ Build a reproducible, science-focused analysis pipeline for the Rocky Worlds DDT
   - flux statistics
 
 ### Phase 4 — Baseline Modeling (Planned)
-- [ ] Implement simple baseline transit/eclipse model fit
-- [ ] Compute residual diagnostics
-- [ ] Save model parameters and fit quality metrics
+- [x] Implement simple baseline transit/eclipse model fit (GJ 3929 b, `--fit`)
+- [x] Compute residual diagnostics
+- [x] Save model parameters and fit quality metrics
 
 ### Phase 5 — Probabilistic Inference (Planned)
 - [ ] Integrate MCMC workflow (`emcee`)
