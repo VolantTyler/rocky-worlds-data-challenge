@@ -66,7 +66,7 @@ Generated artifacts include:
 .venv/bin/python phase1_setup_and_ingest.py --fit --images --summary
 ```
 
-`--images` measures GJ 3929 b's brightness from the JWST images themselves, then fits the eclipse depth and time. The first run streams 6.5 GB and keeps 160 MB. `--fit` does the same fit on the Rocky Worlds team's uncorrected fluxes. Both write a report to `data/reports/` and a figure. See [docs/gj3929b-eclipse-fit.md](docs/gj3929b-eclipse-fit.md) for the method, results and limits.
+`--images` measures GJ 3929 b's brightness from the JWST images themselves, then fits the eclipse depth and time. The first run streams 6.5 GB and keeps 160 MB. `--fit` does the same fit on the Rocky Worlds team's uncorrected fluxes. Both write a report to `data/reports/` and a figure. `--raw` repeats the measurement from the raw detector readouts (it streams 33 GB, so expect a wait). See [docs/gj3929b-eclipse-fit.md](docs/gj3929b-eclipse-fit.md) for the method, results and limits.
 
 ![Fit quality against eclipse time, and depth against aperture](docs/figures/gj3929b-image-fit.png)
 
