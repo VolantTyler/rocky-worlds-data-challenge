@@ -1,0 +1,175 @@
+{
+  "sources": {
+    "archive": {
+      "label": "Rocky Worlds data at the MAST archive",
+      "url": "https://archive.stsci.edu/hlsp/rocky-worlds"
+    },
+    "xue2025": {
+      "label": "Xue et al. 2025, first two GJ 3929 b eclipses",
+      "url": "https://arxiv.org/abs/2508.12516"
+    },
+    "connors2026": {
+      "label": "Connors et al. 2026, all four GJ 3929 b eclipses",
+      "url": "https://arxiv.org/abs/2606.07511"
+    },
+    "ownFit": {
+      "label": "Our GJ 3929 b measurement, method and limits",
+      "url": "https://github.com/VolantTyler/rocky-worlds-data-challenge/blob/main/docs/gj3929b-eclipse-fit.md"
+    },
+    "damiano2024": {
+      "label": "Damiano et al. 2024, LHS 1140 b as a water world",
+      "url": "https://arxiv.org/abs/2403.13265"
+    },
+    "cadieux2024": {
+      "label": "Cadieux et al. 2024, hints of air and eclipse predictions",
+      "url": "https://arxiv.org/abs/2406.15136"
+    },
+    "bennett2026": {
+      "label": "No Helium Detected in LHS 1140 b, 2026",
+      "url": "https://arxiv.org/abs/2608.13473"
+    },
+    "ownEstimates": {
+      "label": "How we made our LHS 1140 b estimates",
+      "url": "https://github.com/VolantTyler/rocky-worlds-data-challenge/blob/main/docs/observation-stories.md"
+    }
+  },
+  "overview": {
+    "headline": "We are checking whether small, rocky planets can hold on to their air",
+    "chapters": [
+      {
+        "heading": "The question",
+        "text": "Most stars are red dwarfs, smaller and cooler than the Sun, and rocky planets are common around them. But these stars can blast their planets with radiation. Nobody knows yet how often the planets keep an atmosphere, and without one, life as we know it on the surface is hard to imagine."
+      },
+      {
+        "heading": "The trick",
+        "text": "These planets are too small and far away to photograph, so we watch for a disappearance. Picture a campfire next to a stadium floodlight. You can't see the fire, but if it slips behind the floodlight, the total light drops by a hair. That drop is the planet's own heat. A bare rock has a scorching day side, so the drop is deeper. Air spreads heat to the night side, and carbon dioxide blocks some of it, so the drop is shallower."
+      },
+      {
+        "heading": "The hard part",
+        "text": "The drop is tiny. One hundred parts per million (ppm) is like losing one cent from a hundred dollars. The telescope's own detector drifts by more than that, and the star can flare. Scientists have to subtract those effects first, and different reasonable ways of doing it give different answers."
+      },
+      {
+        "heading": "What we did",
+        "text": "NASA's Webb telescope made these observations for the Rocky Worlds program, and the data is public. The charts show the program team's cleaned-up data. For GJ 3929 b we went back to the uncorrected brightness measurements and did our own cleanup, without using theirs."
+      },
+      {
+        "heading": "Where the story stands",
+        "text": "We found the heat of GJ 3929 b too. How strong it is, and exactly when the planet goes behind its star, are still in dispute. LHS 1140 b is a harder case: its star flared during two of the three visits, and its answer is still open."
+      }
+    ],
+    "sources": ["archive", "connors2026", "ownFit"]
+  },
+  "targets": {
+    "gj3929b": {
+      "basis": { "combinedPpm": 142.5, "ownPpm": 161.1 },
+      "headline": "The heat is real, and the planet looks more like bare rock than a world with thick air",
+      "story": [
+        "GJ 3929 b is about the size of Earth but circles its star every 2.6 days and gets about 17 times the light Earth does. Four analyses of its eclipses all find its heat. The chart shows where each one lands against what computer models predict."
+      ],
+      "fits": "Our 161 ppm agrees with the archive's 142.5 ppm. Both sit far above the 36 to 45 ppm predicted for thick air rich in carbon dioxide, and near the predictions for bare rock. The two published papers also find thick air like that unlikely.",
+      "helps": "We used a different cleanup method and still found the heat, so it does not depend on one team's recipe. We also tried 32 versions of our cleanup and got anywhere from 98 to 193 ppm. That tells other scientists the cleanup matters as much as the quoted error bar.",
+      "disagrees": "The newest paper finds a weaker 118 ppm, which leaves more room for thin air. It also has the eclipse coming 54 minutes early, while the archive says about 14 and we find 14 to 20. All of these use the same starlight, so they are different readings of one experiment and not separate votes.",
+      "sources": ["archive", "xue2025", "connors2026", "ownFit"],
+      "comparison": {
+        "predictionSource": "Connors et al. 2026",
+        "predictions": [
+          { "label": "Thick air", "low": 36, "high": 45 },
+          { "label": "Thin air", "low": 75, "high": 91 },
+          { "label": "Bare rock", "low": 92, "high": 144 }
+        ],
+        "published": [
+          { "label": "Xue et al. 2025, eclipses 1 and 2", "ppm": 160, "minus": 27, "plus": 26 },
+          { "label": "Connors et al. 2026, all four", "ppm": 118, "minus": 22, "plus": 22 }
+        ]
+      }
+    },
+    "lhs1140b": {
+      "basis": { "combinedPpm": null, "ownPpm": null },
+      "headline": "One of the best places to look for a habitable world, and still a mystery",
+      "story": [
+        "LHS 1140 b is 1.7 times as wide as Earth and orbits where liquid water could exist. It is too light for its size to be plain rock, so it may hold a lot of water. It is much cooler than GJ 3929 b, so its heat is harder to see.",
+        "We estimate that a dark, airless version of this planet would dim the light by about 75 to 80 ppm. A shiny, icy surface, or air that spreads the heat around, would cut that to about 30."
+      ],
+      "fits": "The three depths scatter widely, but a rough average is 91 ± 39 ppm. That is our own quick estimate, and it ignores the extra uncertainty from the flares. It fits an airless planet, and it does not rule out one with air.",
+      "helps": "A 2024 study worked out that three good eclipses could just reveal a dark, airless planet, and that an icy one would take about 19. These three visits are noisier than that ideal, which shows what stellar flares cost and why more eclipses are needed.",
+      "disagrees": "Nothing here settles the arguments about this planet. Two Webb studies in 2024 ruled out puffy hydrogen air and saw weak hints of heavier air, perhaps nitrogen. In 2026 a team using a ground-based telescope reported helium escaping from the planet, but four Webb observations show none. Our project has not made its own measurement of this planet yet.",
+      "sources": ["archive", "damiano2024", "cadieux2024", "bennett2026", "ownEstimates"]
+    }
+  },
+  "eclipses": {
+    "gj3929b": {
+      "ecl001": {
+        "basis": { "version": "v1.0.1", "ppm": -9.1 },
+        "date": "July 8, 2025",
+        "headline": "The archive's first look saw nothing, but other analyses see a clear dip",
+        "story": "This is like weighing a feather on a scale that is still wobbling. The detector took over two hours to settle, much longer than on the other visits. A depth below zero isn't physical. It means this fit found no dip it could trust.",
+        "fits": "When the archive team fitted all four eclipses together, this visit came out at 168 ± 41 ppm. We get 184 ± 51 on our own.",
+        "helps": "It is a warning label for the whole field. One visit, cleaned one way, can hide a planet's heat completely.",
+        "disagrees": "The chart shows almost no dip, yet two published papers find 177 and 190 ppm in this same observation. We don't yet know exactly why the archive's single-visit fit missed it.",
+        "sources": ["archive", "xue2025", "connors2026", "ownFit"]
+      },
+      "ecl002": {
+        "basis": { "version": "v1.0.1", "ppm": 16.2 },
+        "date": "July 31, 2025",
+        "headline": "A faint dip that depends on who is cleaning the data",
+        "story": "On its own, this visit reads 16 ± 78 ppm in the archive. The uncertainty is so wide that it allows no heat at all or a fairly normal dip.",
+        "fits": "Fitted together with the other three, the archive team gets 109 ± 33 ppm for this visit, close to what bare rock should give.",
+        "helps": "The first published study used this visit and the one before it to argue that GJ 3929 b is probably bare rock. Those two eclipses set the starting point that later work is testing.",
+        "disagrees": "The two papers find 143 and 155 ppm here, well above the 16 shown. We can't break the tie. Alone, this visit gives us 94 ppm with an uncertainty too wide to mean much.",
+        "sources": ["archive", "xue2025", "connors2026", "ownFit"]
+      },
+      "ecl003": {
+        "basis": { "version": "v1.0.1", "ppm": 174.0 },
+        "date": "January 30, 2026",
+        "headline": "The clearest dip we have, and the center of the biggest disagreement",
+        "story": "You can see this one by eye. The light sits high, drops to the star-only line as the planet goes behind the star, then climbs back when it returns.",
+        "fits": "The archive's 174 ± 37 ppm and our 169 ± 45 nearly match, even though we cleaned the data differently. Both suit a hot, bare rock.",
+        "helps": "Because the dip is so clear, this visit helps pin down when the eclipse happens. We find it about 14 minutes early, which suggests the planet's orbit is slightly stretched and not a perfect circle.",
+        "disagrees": "The newest paper finds only 60 ± 34 ppm here. It assumes all four eclipses come 54 minutes early. When its authors let each visit choose its own time, this one moved to 21 minutes early, closer to ours. Looking at the wrong time would make a dip seem too shallow, so timing may explain part of the gap.",
+        "sources": ["archive", "connors2026", "ownFit"]
+      },
+      "ecl004": {
+        "basis": { "version": "v1.0.1", "ppm": 190.7 },
+        "date": "February 10, 2026",
+        "headline": "Half a clue, because the telescope paused in the middle of the eclipse",
+        "story": "The observation was split in two, with a 16-minute gap during the eclipse. There is also a bump about two hours in, possibly from one of the telescope's mirror segments shifting slightly. The archive team kept only the last part, which is why the left of the chart is empty.",
+        "fits": "The light does rise as the planet comes back into view. The depth of 191 ± 131 ppm agrees with the other visits, but it would agree with almost anything.",
+        "helps": "It teaches a planning lesson: don't split an observation across the moment you care about.",
+        "disagrees": "Other fits of this visit run from 36 to 97 ppm, all with very wide uncertainties. Leaving it out barely changes our overall answer, which goes from 161 to 164 ppm, so it can't settle any argument.",
+        "sources": ["archive", "connors2026", "ownFit"]
+      }
+    },
+    "lhs1140b": {
+      "ecl001": {
+        "basis": { "version": "v1.0.1", "ppm": 156.6 },
+        "date": "July 10, 2026",
+        "headline": "A promising dip, with a stellar flare right on top of it",
+        "story": "Imagine listening for a whisper while someone sets off a firework. The star flared in the middle of the eclipse and brightened by about 1,500 ppm, roughly 20 times the signal we expect from the planet. The team modeled the flare and subtracted it to make this chart.",
+        "fits": "A dip of 157 ± 51 ppm points to real heat from the planet. It is deeper than the 75 to 80 ppm we estimate for a dark, airless world, but within about one and a half error bars of it.",
+        "helps": "It shows how active this star can be. That matters for the planet too, because flares can wear away an atmosphere.",
+        "disagrees": "It is about 180 ppm deeper than the next visit. The planet probably didn't change that much. The flare correction is a more likely suspect, but nobody has shown that yet.",
+        "sources": ["archive", "cadieux2024", "ownEstimates"]
+      },
+      "ecl002": {
+        "basis": { "version": "v1.0", "ppm": -26.4 },
+        "date": "August 4, 2026",
+        "headline": "No dip found, just after an even bigger brightening",
+        "story": "About 40 minutes before the eclipse began, the light jumped by about 1,800 ppm, probably another flare. The eclipse had to be measured on the fading tail of that jump, like judging a candle just after a camera flash.",
+        "fits": "The result, −26 ± 69 ppm, means no heat was detected. That would suit a cool day side, from air that spreads heat or a shiny surface. But the uncertainty is too wide to claim either.",
+        "helps": "Two big brightenings in two visits is useful to know. Anyone planning to watch this planet should expect to lose some data to its star.",
+        "disagrees": "It pulls against the first visit's 157 ppm. A dark, airless planet at 75 to 80 ppm sits between them, about one and a half error bars from each.",
+        "sources": ["archive", "cadieux2024", "ownEstimates"]
+      },
+      "ecl003": {
+        "basis": { "version": "v1.0", "ppm": 86.0 },
+        "date": "November 11, 2026",
+        "headline": "A calm star at last, but still a blurry answer",
+        "story": "No flare had to be removed this time. Even so, the result is 86 ± 110 ppm. The error bar is bigger than the dip, so this could be real heat or nothing.",
+        "fits": "Its middle value is close to the 75 to 80 ppm we estimate for a dark, airless planet. With an error bar this wide, that match could easily be luck.",
+        "helps": "Here the team let the eclipse time vary, where they had fixed it for the first two visits. That is more honest about what we don't know, and it is probably one reason the uncertainty is larger.",
+        "disagrees": "It contradicts neither of the other visits, because it is too uncertain to rule much out. Fitting all three together is the natural next step, and the archive has not published that yet.",
+        "sources": ["archive", "cadieux2024", "ownEstimates"]
+      }
+    }
+  }
+}

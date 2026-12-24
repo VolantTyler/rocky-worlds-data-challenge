@@ -90,6 +90,8 @@ npm run dashboard:build
 
 The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. For GJ 3929 b it also shows this project's own measurement.
 
+Each observation has a "What does this mean?" button with a plain-language story, kept in `dashboard/src/data/stories.json`. See [docs/observation-stories.md](docs/observation-stories.md) to add one for a new observation.
+
 ## Cloud thread guidance
 
 See `docs/cloud-workflow.md` for the intended split between cloud-safe dashboard work and local-only data work.
