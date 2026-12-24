@@ -18,6 +18,9 @@ import os
 import shutil
 import subprocess
 import sys
+import urllib.error
+import urllib.request
+import zipfile
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Iterable
@@ -37,6 +40,20 @@ VALIDATION_REPORT_PATH = REPORTS_DIR / "validation_report.json"
 # Replace this if the official Kaggle competition slug differs.
 KAGGLE_COMPETITION_SLUG = "rocky-worlds-data-challenge"
 
+# Public light curves from the Rocky Worlds program (no login needed).
+# Listing: https://archive.stsci.edu/hlsp/rocky-worlds
+MAST_BASE_URL = "https://archive.stsci.edu/hlsps/rocky-worlds/JWST"
+MAST_LIGHT_CURVES = (
+    # (target directory, eclipse, product version)
+    ("GJ3929b", "ecl001", "v1.0.1"),
+    ("GJ3929b", "ecl002", "v1.0.1"),
+    ("GJ3929b", "ecl003", "v1.0.1"),
+    ("GJ3929b", "ecl004", "v1.0.1"),
+    ("LHS1140b", "ecl001", "v1.0.1"),
+    ("LHS1140b", "ecl002", "v1.0"),
+    ("LHS1140b", "ecl003", "v1.0"),
+)
+
 TARGETS = {
     "GJ 3929 b": "Real JWST MIRI observations",
     "LHS 1140 b": "Simulated JWST MIRI observations",
@@ -54,9 +71,11 @@ OPTIONAL_DEPENDENCIES = (
     "astropy",
     "emcee",
     "corner",
+    "h5py",
 )
 
-SUPPORTED_DATA_SUFFIXES = {".csv", ".fits", ".fit"}
+HDF5_SUFFIXES = {".h5", ".hdf5"}
+SUPPORTED_DATA_SUFFIXES = {".csv", ".fits", ".fit"} | HDF5_SUFFIXES
 
 
 def configure_local_runtime_dirs() -> None:
@@ -132,6 +151,45 @@ def run_kaggle_download(competition_slug: str = KAGGLE_COMPETITION_SLUG) -> None
             f"competition slug `{competition_slug}` before retrying."
         ) from exc
 
+    # Kaggle delivers a single zip, which the scan and validation steps cannot read.
+    archive = RAW_DIR / f"{competition_slug}.zip"
+    if archive.exists():
+        with zipfile.ZipFile(archive) as bundle:
+            bundle.extractall(RAW_DIR / "kaggle")
+
+
+def mast_light_curve_urls() -> list[str]:
+    """Return the public MAST URL of each JWST light curve."""
+    return [
+        f"{MAST_BASE_URL}/{target}/{eclipse}/hlsp_rocky-worlds_jwst_miri_"
+        f"{target.lower()}-{eclipse}_f1500w_{version}_lc.h5"
+        for target, eclipse, version in MAST_LIGHT_CURVES
+    ]
+
+
+def run_mast_download() -> list[Path]:
+    """Download public light curves into ``data/raw/mast``, skipping existing files."""
+    destination = RAW_DIR / "mast"
+    destination.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for url in mast_light_curve_urls():
+        path = destination / url.rsplit("/", 1)[1]
+        paths.append(path)
+        if path.exists():
+            print(f"Already downloaded: {path.name}")
+            continue
+        # Write to a temporary name so an interrupted download is never kept.
+        partial = path.with_name(path.name + ".part")
+        try:
+            with urllib.request.urlopen(url, timeout=60) as response, partial.open("wb") as handle:
+                shutil.copyfileobj(response, handle)
+        except (urllib.error.URLError, OSError) as exc:
+            partial.unlink(missing_ok=True)
+            raise RuntimeError(f"MAST download failed for {url}: {exc}") from exc
+        partial.replace(path)
+        print(f"Downloaded: {path.name}")
+    return paths
+
 
 def _normalize_column_name(name: str) -> str:
     return name.strip().lower().replace("-", "_").replace(" ", "_")
@@ -148,8 +206,8 @@ def _candidate_columns(columns: Iterable[str]) -> dict[str, str | None]:
 
     return {
         "time": pick(("time", "t", "mjd", "bjd", "bjd_tdb")),
-        "flux": pick(("flux", "f", "relative_flux", "normalized_flux", "norm_flux")),
-        "flux_err": pick(("flux_err", "flux_error", "ferr", "sigma", "err", "error")),
+        "flux": pick(("flux", "f", "relative_flux", "normalized_flux", "norm_flux", "rawflux")),
+        "flux_err": pick(("flux_err", "flux_error", "ferr", "sigma", "err", "error", "rawfluxerr")),
     }
 
 
@@ -201,7 +259,31 @@ def load_fits_photometry(path: Path):
         }
         if cols["flux_err"] is not None:
             values["flux_err"] = data[cols["flux_err"]]
-        return pd.DataFrame(values)
+        # FITS stores big-endian numbers, which pandas cannot process directly.
+        return pd.DataFrame(
+            {name: column.astype(column.dtype.newbyteorder("=")) for name, column in values.items()}
+        )
+
+
+def load_hdf5_photometry(path: Path):
+    """Load an HDF5 light curve, using raw flux so detrending stays in our hands."""
+    import h5py
+    import pandas as pd
+
+    datasets = {}
+
+    def collect(name: str, item) -> None:
+        if isinstance(item, h5py.Dataset) and item.ndim == 1:
+            datasets.setdefault(name.rsplit("/", 1)[-1], item)
+
+    with h5py.File(path, "r") as handle:
+        handle.visititems(collect)
+        cols = _candidate_columns(datasets)
+        if cols["time"] is None or cols["flux"] is None:
+            raise ValueError(f"{path.name}: time/flux datasets not identified in HDF5 file")
+        return pd.DataFrame(
+            {name: datasets[source][:] for name, source in cols.items() if source is not None}
+        )
 
 
 def load_photometry(path: Path):
@@ -211,6 +293,8 @@ def load_photometry(path: Path):
         return load_csv_photometry(path)
     if suffix in {".fits", ".fit"}:
         return load_fits_photometry(path)
+    if suffix in HDF5_SUFFIXES:
+        return load_hdf5_photometry(path)
     raise ValueError(f"Unsupported photometry file suffix: {path.suffix}")
 
 
@@ -237,7 +321,7 @@ def sha256_file(path: Path) -> str:
 
 
 def write_raw_inventory() -> Path:
-    """Write a deterministic inventory of raw CSV/FITS files."""
+    """Write a deterministic inventory of raw data files."""
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     rows = []
     for path in find_raw_data_files():
@@ -337,7 +421,7 @@ def write_validation_report() -> Path:
         "notes": [],
     }
     if not files:
-        report["notes"].append("No CSV/FITS files found under data/raw.")
+        report["notes"].append("No CSV, FITS or HDF5 files found under data/raw.")
 
     for path in files:
         try:
@@ -359,7 +443,7 @@ def scan_and_preview_raw_data(limit: int = 5) -> None:
     """Print candidate raw files and preview the first few parseable tables."""
     data_files = find_raw_data_files()
     if not data_files:
-        print("No CSV/FITS data files found in data/raw yet.")
+        print("No CSV, FITS or HDF5 data files found in data/raw yet.")
         return
 
     print(f"Found {len(data_files)} candidate data files:")
@@ -379,8 +463,14 @@ def scan_and_preview_raw_data(limit: int = 5) -> None:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Phase 1 setup and ingestion scaffold")
     parser.add_argument("--init", action="store_true", help="Create data directories and manifest")
-    parser.add_argument("--download", action="store_true", help="Download challenge data via Kaggle CLI")
-    parser.add_argument("--scan", action="store_true", help="Scan and preview raw CSV/FITS files")
+    parser.add_argument("--download", action="store_true", help="Download light curves into data/raw")
+    parser.add_argument(
+        "--source",
+        choices=("mast", "kaggle"),
+        default="mast",
+        help="Where --download gets data: public MAST archive (default) or Kaggle (needs login)",
+    )
+    parser.add_argument("--scan", action="store_true", help="Scan and preview raw data files")
     parser.add_argument("--inventory", action="store_true", help="Write deterministic data/raw/inventory.csv")
     parser.add_argument("--validate", action="store_true", help="Write data quality validation report")
     parser.add_argument(
@@ -406,10 +496,13 @@ def main() -> None:
 
     if args.download:
         try:
-            run_kaggle_download(args.competition_slug)
-            print("Kaggle download complete.")
+            if args.source == "kaggle":
+                run_kaggle_download(args.competition_slug)
+            else:
+                run_mast_download()
+            print("Download complete.")
         except RuntimeError as exc:
-            print(f"Download skipped: {exc}", file=sys.stderr)
+            print(f"Download failed: {exc}", file=sys.stderr)
             sys.exit(1)
 
     if args.inventory:

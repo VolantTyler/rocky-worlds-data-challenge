@@ -11,7 +11,7 @@ Build a reproducible, science-focused analysis pipeline for the Rocky Worlds DDT
   - Basic dependency checks
   - Deterministic raw inventory generation
   - Validation report generation
-- Raw challenge files are not present yet; Kaggle download currently requires local authentication.
+- Real JWST light curves download from the public MAST archive without a login; the Kaggle files still require one.
 - Dashboard scaffold lives in `dashboard/` for cloud-friendly UI iteration.
 
 ## Roadmap

@@ -16,7 +16,7 @@ Cloud threads are a good fit for dashboard work because the UI uses committed mo
 
 ## Python pipeline
 
-Create a virtual environment and install dependencies:
+Create a virtual environment (Python 3.11 or newer) and install dependencies:
 
 ```bash
 python3 -m venv .venv
@@ -29,19 +29,24 @@ Initialize the data folders and manifest:
 .venv/bin/python phase1_setup_and_ingest.py --init
 ```
 
-Authenticate with Kaggle before downloading data:
-
-```bash
-mkdir -p .kaggle
-KAGGLE_CONFIG_DIR="$PWD/.kaggle" .venv/bin/kaggle auth login
-```
-
-Download, inventory, validate, and scan raw files:
+Download the public JWST light curves, then inventory, validate, and preview them:
 
 ```bash
 .venv/bin/python phase1_setup_and_ingest.py --download
 .venv/bin/python phase1_setup_and_ingest.py --inventory --validate --scan
 ```
+
+No login is needed. The files come from the [Rocky Worlds page at MAST](https://archive.stsci.edu/hlsp/rocky-worlds): four real eclipses of GJ 3929 b and three of LHS 1140 b.
+
+The Kaggle challenge took entries until August 28, 2026. Its simulated LHS 1140 b data is separate from the MAST files. To fetch it, log in and choose the Kaggle source:
+
+```bash
+mkdir -p .kaggle
+KAGGLE_CONFIG_DIR="$PWD/.kaggle" .venv/bin/kaggle auth login
+.venv/bin/python phase1_setup_and_ingest.py --download --source kaggle
+```
+
+Run the tests with `.venv/bin/python -m unittest discover tests`.
 
 Generated artifacts include:
 
