@@ -84,6 +84,8 @@ SUPPORTED_DATA_SUFFIXES = {".csv", ".fits", ".fit"} | HDF5_SUFFIXES
 def configure_local_runtime_dirs() -> None:
     """Keep tool caches and auth lookup paths inside the project workspace."""
     RUNTIME_DIR.mkdir(parents=True, exist_ok=True)
+    # The eclipse fit runs one process per core, so keep each to a single thread.
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
     os.environ.setdefault("MPLCONFIGDIR", str(RUNTIME_DIR / "matplotlib"))
     os.environ.setdefault("KAGGLE_CONFIG_DIR", str(PROJECT_ROOT / ".kaggle"))
 
@@ -511,6 +513,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--inventory", action="store_true", help="Write deterministic data/raw/inventory.csv")
     parser.add_argument("--validate", action="store_true", help="Write data quality validation report")
     parser.add_argument(
+        "--fit", action="store_true", help="Measure the GJ 3929 b eclipse depth (about three minutes)"
+    )
+    parser.add_argument(
         "--summary", action="store_true", help="Write the dashboard summary from the MAST files"
     )
     parser.add_argument(
@@ -555,6 +560,16 @@ def main() -> None:
 
     if args.scan:
         scan_and_preview_raw_data()
+
+    if args.fit:
+        from rocky_worlds_data_challenge.eclipse_fit import write_eclipse_fit
+
+        try:
+            path = write_eclipse_fit()
+        except FileNotFoundError as exc:
+            print(f"Fit failed: {exc}. Run --download first.", file=sys.stderr)
+            sys.exit(1)
+        print(f"Wrote eclipse fit: {path.relative_to(PROJECT_ROOT)}")
 
     if args.summary:
         from rocky_worlds_data_challenge.summary import write_dashboard_summary

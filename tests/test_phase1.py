@@ -29,6 +29,7 @@ class Phase1Test(unittest.TestCase):
         for name, value in {
             "PROJECT_ROOT": self.root,
             "RAW_DIR": self.raw,
+            "REPORTS_DIR": self.root / "reports",
             "INVENTORY_PATH": self.raw / "inventory.csv",
         }.items():
             patcher = mock.patch.object(phase1, name, value)

@@ -167,6 +167,11 @@ function Target({ target }) {
           ? `Published depth from all ${target.combinedDepth.eclipseCount} eclipses fitted together: ${formatDepth(target.combinedDepth)}.`
           : `${target.eclipses.length} eclipses, each fitted alone. No combined fit has been published at MAST yet.`}
       </p>
+      {target.ownDepth && (
+        <p className="mt-1 text-slate-200">
+          Our own measurement from the uncorrected data: {formatDepth(target.ownDepth)}.
+        </p>
+      )}
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {target.eclipses.map((eclipse, index) => (
           <EclipseCard
@@ -201,7 +206,7 @@ export default function App() {
             <a className="text-slate-200 underline" href={summary.source}>
               public MAST archive
             </a>
-            . This project has not fitted its own depths yet.
+            . Where this project has its own measurement, it is listed separately.
           </p>
           <div className="mt-6">
             <Legend />

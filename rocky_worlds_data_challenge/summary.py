@@ -1,7 +1,7 @@
 """Summarize the MAST files for the dashboard.
 
-Depths are the Rocky Worlds team's published values, copied from their catalogs.
-Nothing here fits an eclipse.
+Published depths are copied from the Rocky Worlds team's catalogs. This project's
+own depth comes from the report that ``--fit`` writes, when there is one.
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ def build_dashboard_summary() -> dict[str, object]:
             name, star = (phase1._as_text(handle.attrs[key]) for key in ("PLANET", "STAR"))
         target = targets.setdefault(
             observation[0],
-            {"id": observation[0].lower(), "name": name, "hostStar": star, "combinedDepth": None, "eclipses": []},
+            {"id": observation[0].lower(), "name": name, "hostStar": star, "combinedDepth": None, "ownDepth": None, "eclipses": []},
         )
         target["eclipses"].append(summarize_eclipse(observation))
 
@@ -106,6 +106,14 @@ def build_dashboard_summary() -> dict[str, object]:
                 **_depth(handle, "sharedDepth"),
                 "eclipseCount": len(handle["visit"]),
             }
+
+    report = phase1.REPORTS_DIR / "gj3929b_eclipse_fit.json"
+    if report.exists():
+        main = json.loads(report.read_text(encoding="utf-8"))["main"]
+        targets["GJ3929b"]["ownDepth"] = {
+            "ppm": main["depthPpm"],
+            "errorPpm": max(main["minusPpm"], main["plusPpm"]),
+        }
 
     return {
         "source": "https://archive.stsci.edu/hlsp/rocky-worlds",
