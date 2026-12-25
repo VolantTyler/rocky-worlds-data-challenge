@@ -29,5 +29,5 @@ The star's brightness is uncertain by about 10%, and so are these depths.
 ## Per-visit numbers for GJ 3929 b
 
 - "Fitted together" depths are `freeDepth` in the archive's checkpoint 2 catalog: 168.2, 109.1, 162.1 and 61.9 ppm.
-- Our depths are `eachVisit` in `data/reports/gj3929b_eclipse_fit.json`. Where the two error bars differ, the stories quote the larger.
+- Our depths are the `exponential` rows of `eachVisit` in `data/reports/gj3929b_image_fit.json`. The tests compare them with `ownPpm` in each story's `basis`. Where the two error bars differ, the stories quote the larger.
 - Paper depths are from the abstract of Xue et al. 2025 and Table 2 of Connors et al. 2026 (their main FN-PCA method). Predicted depths are from Table 4 of Connors et al.

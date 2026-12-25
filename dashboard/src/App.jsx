@@ -175,7 +175,7 @@ function Target({ target }) {
       </p>
       {target.ownDepth && (
         <p className="mt-1 text-slate-200">
-          Our own measurement from the uncorrected data: {formatDepth(target.ownDepth)}.
+          Our own measurement from the JWST images: {formatDepth(target.ownDepth)}.
         </p>
       )}
       <TargetStory target={target} />
