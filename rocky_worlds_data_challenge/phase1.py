@@ -516,6 +516,21 @@ def parse_args() -> argparse.Namespace:
         "--fit", action="store_true", help="Measure the GJ 3929 b eclipse depth (about three minutes)"
     )
     parser.add_argument(
+        "--images",
+        action="store_true",
+        help="Measure GJ 3929 b from the JWST images (streams 6.5 GB, keeps 160 MB)",
+    )
+    parser.add_argument(
+        "--raw",
+        action="store_true",
+        help="Repeat the GJ 3929 b measurement from raw readouts (needs --images first; streams 33 GB)",
+    )
+    parser.add_argument(
+        "--authors-copy",
+        type=Path,
+        help="With --raw: folder holding a copy of github.com/nicholasconnors/erebus to compare with",
+    )
+    parser.add_argument(
         "--summary", action="store_true", help="Write the dashboard summary from the MAST files"
     )
     parser.add_argument(
@@ -570,6 +585,29 @@ def main() -> None:
             print(f"Fit failed: {exc}. Run --download first.", file=sys.stderr)
             sys.exit(1)
         print(f"Wrote eclipse fit: {path.relative_to(PROJECT_ROOT)}")
+
+    if args.images:
+        from rocky_worlds_data_challenge.image_fit import write_image_fit
+        from rocky_worlds_data_challenge.photometry import download_images
+
+        try:
+            download_images()
+        except OSError as exc:
+            print(f"Image download failed: {exc}", file=sys.stderr)
+            sys.exit(1)
+        path = write_image_fit()
+        print(f"Wrote image fit: {path.relative_to(PROJECT_ROOT)}")
+
+    if args.raw:
+        from rocky_worlds_data_challenge.raw_check import download_raw, write_raw_check
+
+        try:
+            download_raw()
+        except (OSError, IndexError) as exc:
+            print(f"Raw download failed (run --images first): {exc}", file=sys.stderr)
+            sys.exit(1)
+        path = write_raw_check(args.authors_copy)
+        print(f"Wrote raw check: {path.relative_to(PROJECT_ROOT)}")
 
     if args.summary:
         from rocky_worlds_data_challenge.summary import write_dashboard_summary

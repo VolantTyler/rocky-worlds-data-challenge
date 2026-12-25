@@ -1,7 +1,7 @@
 """Summarize the MAST files for the dashboard.
 
 Published depths are copied from the Rocky Worlds team's catalogs. This project's
-own depth comes from the report that ``--fit`` writes, when there is one.
+own depth comes from the ``--images`` report, or else the ``--fit`` one.
 """
 
 from __future__ import annotations
@@ -107,8 +107,9 @@ def build_dashboard_summary() -> dict[str, object]:
                 "eclipseCount": len(handle["visit"]),
             }
 
-    report = phase1.REPORTS_DIR / "gj3929b_eclipse_fit.json"
-    if report.exists():
+    reports = [phase1.REPORTS_DIR / f"gj3929b_{kind}_fit.json" for kind in ("image", "eclipse")]
+    report = next((path for path in reports if path.exists()), None)
+    if report:
         main = json.loads(report.read_text(encoding="utf-8"))["main"]
         targets["GJ3929b"]["ownDepth"] = {
             "ppm": main["depthPpm"],
