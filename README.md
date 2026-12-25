@@ -63,12 +63,12 @@ Generated artifacts include:
 ## Independent eclipse measurement
 
 ```bash
-.venv/bin/python phase1_setup_and_ingest.py --fit --summary
+.venv/bin/python phase1_setup_and_ingest.py --fit --images --summary
 ```
 
-`--fit` measures GJ 3929 b's eclipse depth from the uncorrected fluxes, without using the Rocky Worlds team's noise model. It writes `data/reports/gj3929b_eclipse_fit.json` and the figure below. See [docs/gj3929b-eclipse-fit.md](docs/gj3929b-eclipse-fit.md) for the method, results and limits.
+`--images` measures GJ 3929 b's brightness from the JWST images themselves, then fits the eclipse depth and time. The first run streams 6.5 GB and keeps 160 MB. `--fit` does the same fit on the Rocky Worlds team's uncorrected fluxes. Both write a report to `data/reports/` and a figure. `--raw` repeats the measurement from the raw detector readouts (it streams 33 GB, so expect a wait). See [docs/gj3929b-eclipse-fit.md](docs/gj3929b-eclipse-fit.md) for the method, results and limits.
 
-![Combined light curve and depth comparison](docs/figures/gj3929b-eclipse-fit.png)
+![Fit quality against eclipse time, and depth against aperture](docs/figures/gj3929b-image-fit.png)
 
 ## Dashboard
 
