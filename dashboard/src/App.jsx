@@ -1,3 +1,4 @@
+import { EclipseStory, OverviewStory, TargetStory } from "./Story.jsx";
 import summary from "./data/rockyWorldsSummary.json";
 
 const DATA_COLOR = "#3987e5";
@@ -93,7 +94,7 @@ function Legend() {
   );
 }
 
-function EclipseCard({ eclipse, number, targetName }) {
+function EclipseCard({ eclipse, number, target }) {
   const notes = [];
   if (eclipse.otherSignalPpm > 0) {
     notes.push(
@@ -114,12 +115,17 @@ function EclipseCard({ eclipse, number, targetName }) {
           {formatDepth(eclipse.publishedDepth)}
         </p>
       </div>
-      <LightCurve eclipse={eclipse} label={`${targetName} eclipse ${number}`} />
+      <LightCurve eclipse={eclipse} label={`${target.name} eclipse ${number}`} />
       {notes.map((note) => (
         <p key={note} className="mt-3 text-sm leading-6 text-slate-400">
           {note}
         </p>
       ))}
+      <EclipseStory
+        targetId={target.id}
+        eclipse={eclipse}
+        label={`${target.name} eclipse ${number}`}
+      />
     </article>
   );
 }
@@ -169,16 +175,17 @@ function Target({ target }) {
       </p>
       {target.ownDepth && (
         <p className="mt-1 text-slate-200">
-          Our own measurement from the uncorrected data: {formatDepth(target.ownDepth)}.
+          Our own measurement from the JWST images: {formatDepth(target.ownDepth)}.
         </p>
       )}
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <TargetStory target={target} />
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-2">
         {target.eclipses.map((eclipse, index) => (
           <EclipseCard
             key={eclipse.id}
             eclipse={eclipse}
             number={index + 1}
-            targetName={target.name}
+            target={target}
           />
         ))}
       </div>
@@ -208,6 +215,7 @@ export default function App() {
             </a>
             . Where this project has its own measurement, it is listed separately.
           </p>
+          <OverviewStory />
           <div className="mt-6">
             <Legend />
           </div>
