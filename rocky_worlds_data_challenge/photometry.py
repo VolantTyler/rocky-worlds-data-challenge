@@ -1,4 +1,4 @@
-"""Measure GJ 3929's brightness from the public JWST images.
+"""Measure a star's brightness from the public JWST images.
 
 Starts from STScI's calibrated frames (``calints``), so the conversion of detector
 readouts to images is the standard pipeline's. Everything after that is ours: bad
@@ -21,6 +21,7 @@ from rocky_worlds_data_challenge import phase1
 
 # STScI's public mirror of the MAST archive on Amazon S3.
 IMAGE_BUCKET = "https://stpubdata.s3.us-east-1.amazonaws.com"
+# GJ 3929 b. Other targets pass their own list.
 OBSERVATIONS = (
     # (visit, epoch, JWST observation, trim the settling time at the start)
     ("ecl001", 0, "jw09235001001", True),
@@ -93,10 +94,10 @@ def _fetch(key: str) -> str:
     return target.name
 
 
-def download_images() -> None:
-    """Download each image file (about 6.5 GB in all) and keep only the star's cutout."""
+def download_images(observations=OBSERVATIONS) -> None:
+    """Download each image file (6.5 GB for GJ 3929 b) and keep only the star's cutout."""
     image_folder().mkdir(parents=True, exist_ok=True)
-    keys = [key for _, _, observation, _ in OBSERVATIONS for key in list_images(observation)]
+    keys = [key for _, _, observation, _ in observations for key in list_images(observation)]
     with ProcessPoolExecutor(3) as pool:
         for name in pool.map(_fetch, keys):
             print(f"Cut out: {name}", flush=True)
@@ -203,7 +204,7 @@ def _measure_observation(job) -> Visit:
     return measure(name, epoch, trimmed, time, frames, bad)
 
 
-def measure_all() -> list[Visit]:
+def measure_all(observations=OBSERVATIONS) -> list[Visit]:
     """Measure every observation from its saved cutouts."""
     with ProcessPoolExecutor(3) as pool:
-        return list(pool.map(_measure_observation, OBSERVATIONS))
+        return list(pool.map(_measure_observation, observations))

@@ -70,6 +70,14 @@ Generated artifacts include:
 
 ![Fit quality against eclipse time, and depth against aperture](docs/figures/gj3929b-image-fit.png)
 
+### LHS 1140 b
+
+```bash
+.venv/bin/python phase1_setup_and_ingest.py --lhs1140b --summary
+```
+
+This measures four eclipses of LHS 1140 b from the images, including one from December 6, 2026 that the archive has not published a depth for. The first run streams 14 GB and keeps 90 MB. After that it takes under a minute. See [docs/lhs1140b-eclipse-fit.md](docs/lhs1140b-eclipse-fit.md).
+
 ## Dashboard
 
 The dashboard is isolated under `dashboard/` so cloud threads can make UI changes without touching local-only data credentials.
@@ -88,7 +96,7 @@ npm run dashboard:dev
 npm run dashboard:build
 ```
 
-The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. For GJ 3929 b it also shows this project's own measurement.
+The dashboard reads `dashboard/src/data/rockyWorldsSummary.json`, which `--summary` writes. Its depths are the Rocky Worlds team's published values. It also shows this project's own measurements, and marks the one eclipse where only ours exists.
 
 Each observation has a "What does this mean?" button with a plain-language story, kept in `dashboard/src/data/stories.json`. See [docs/observation-stories.md](docs/observation-stories.md) to add one for a new observation.
 

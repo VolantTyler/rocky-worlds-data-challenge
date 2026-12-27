@@ -10,6 +10,8 @@ const Y_TICKS = [-400, -200, 0, 200, 400];
 
 const formatNumber = (value) => new Intl.NumberFormat("en-US").format(value);
 const formatDepth = ({ ppm, errorPpm }) => `${ppm} ± ${errorPpm} ppm`;
+const describeDepth = ({ publishedDepth, ownDepth }) =>
+  publishedDepth ? `Published depth ${formatDepth(publishedDepth)}` : `Our depth ${formatDepth(ownDepth)}`;
 
 function LightCurve({ eclipse, label }) {
   const { width, height, left, right, top, bottom } = CHART;
@@ -27,7 +29,7 @@ function LightCurve({ eclipse, label }) {
       viewBox={`0 0 ${width} ${height}`}
       className="mt-4 w-full"
       role="img"
-      aria-label={`Light curve of ${label}. Published depth ${formatDepth(eclipse.publishedDepth)}.`}
+      aria-label={`Light curve of ${label}. ${describeDepth(eclipse)}.`}
     >
       {Y_TICKS.map((tick) => (
         <g key={tick}>
@@ -54,7 +56,7 @@ function LightCurve({ eclipse, label }) {
       {eclipse.bins.map((bin) => (
         <g key={bin.hours}>
           <title>
-            {`${bin.hours} h: ${bin.fluxPpm} ± ${bin.errorPpm} ppm (team's model ${bin.modelPpm} ppm)`}
+            {`${bin.hours} h: ${bin.fluxPpm} ± ${bin.errorPpm} ppm (${eclipse.publishedDepth ? "team's" : "our"} model ${bin.modelPpm} ppm)`}
           </title>
           <line
             x1={x(bin.hours)}
@@ -88,7 +90,7 @@ function Legend() {
       </span>
       <span className="flex items-center gap-2">
         <span className="h-0.5 w-5" style={{ background: MODEL_COLOR }} />
-        Rocky Worlds team&apos;s eclipse model
+        Eclipse model, by the Rocky Worlds team unless marked as ours
       </span>
     </div>
   );
@@ -96,6 +98,11 @@ function Legend() {
 
 function EclipseCard({ eclipse, number, target }) {
   const notes = [];
+  if (!eclipse.publishedDepth) {
+    notes.push(
+      "The archive has no depth for this eclipse yet. The brightness, cleanup and model here are our own.",
+    );
+  }
   if (eclipse.otherSignalPpm > 0) {
     notes.push(
       `Another signal of up to ${formatNumber(eclipse.otherSignalPpm)} ppm, such as a stellar flare, was removed.`,
@@ -112,7 +119,9 @@ function EclipseCard({ eclipse, number, target }) {
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="text-lg font-semibold text-slate-50">Eclipse {number}</h3>
         <p className="font-mono text-sm text-slate-200">
-          {formatDepth(eclipse.publishedDepth)}
+          {eclipse.publishedDepth
+            ? formatDepth(eclipse.publishedDepth)
+            : `Ours: ${formatDepth(eclipse.ownDepth)}`}
         </p>
       </div>
       <LightCurve eclipse={eclipse} label={`${target.name} eclipse ${number}`} />
@@ -149,7 +158,7 @@ function ObservationTable({ target }) {
           {target.eclipses.map((eclipse, index) => (
             <tr key={eclipse.id} className="border-t border-white/5">
               <td className="px-4 py-3">{index + 1}</td>
-              <td className="px-4 py-3">{formatDepth(eclipse.publishedDepth)}</td>
+              <td className="px-4 py-3">{eclipse.publishedDepth ? formatDepth(eclipse.publishedDepth) : "Not yet"}</td>
               <td className="px-4 py-3">{eclipse.startBjdTdb.toFixed(5)}</td>
               <td className="px-4 py-3">{eclipse.durationHours} h</td>
               <td className="px-4 py-3">{eclipse.cadenceSeconds} s</td>
@@ -171,11 +180,11 @@ function Target({ target }) {
       <p className="mt-2 text-slate-400">
         {target.combinedDepth
           ? `Published depth from all ${target.combinedDepth.eclipseCount} eclipses fitted together: ${formatDepth(target.combinedDepth)}.`
-          : `${target.eclipses.length} eclipses, each fitted alone. No combined fit has been published at MAST yet.`}
+          : `${target.eclipses.filter((eclipse) => eclipse.publishedDepth).length} published eclipses, each fitted alone. No combined fit has been published at MAST yet.`}
       </p>
       {target.ownDepth && (
         <p className="mt-1 text-slate-200">
-          Our own measurement from the JWST images: {formatDepth(target.ownDepth)}.
+          Our own measurement of {target.eclipses.length} eclipses from the JWST images: {formatDepth(target.ownDepth)}.
         </p>
       )}
       <TargetStory target={target} />

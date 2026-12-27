@@ -552,7 +552,10 @@
       "name": "LHS 1140 b",
       "hostStar": "LHS 1140",
       "combinedDepth": null,
-      "ownDepth": null,
+      "ownDepth": {
+        "ppm": 49.2,
+        "errorPpm": 33.7
+      },
       "eclipses": [
         {
           "id": "ecl001",
@@ -1181,6 +1184,223 @@
               "fluxPpm": 104.1,
               "errorPpm": 88.7,
               "modelPpm": 86.0
+            }
+          ]
+        },
+        {
+          "id": "ecl004",
+          "version": null,
+          "startBjdTdb": 2461380.61288,
+          "durationHours": 8.93,
+          "cadenceSeconds": 14.38,
+          "integrations": 2236,
+          "missingIntegrations": 0,
+          "fittedIntegrations": 2046,
+          "scatterPpm": 666,
+          "otherSignalPpm": 0,
+          "publishedDepth": null,
+          "ownDepth": {
+            "ppm": -20.3,
+            "errorPpm": 51.3
+          },
+          "bins": [
+            {
+              "hours": 0.877,
+              "fluxPpm": -64.0,
+              "errorPpm": 98.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 1.126,
+              "fluxPpm": 55.5,
+              "errorPpm": 89.2,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 1.376,
+              "fluxPpm": -31.9,
+              "errorPpm": 77.9,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 1.625,
+              "fluxPpm": -102.2,
+              "errorPpm": 83.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 1.875,
+              "fluxPpm": 85.2,
+              "errorPpm": 78.1,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 2.124,
+              "fluxPpm": -89.7,
+              "errorPpm": 73.4,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 2.376,
+              "fluxPpm": -145.8,
+              "errorPpm": 81.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 2.626,
+              "fluxPpm": 8.1,
+              "errorPpm": 92.5,
+              "modelPpm": -18.1
+            },
+            {
+              "hours": 2.875,
+              "fluxPpm": -82.3,
+              "errorPpm": 77.4,
+              "modelPpm": -0.6
+            },
+            {
+              "hours": 3.125,
+              "fluxPpm": -27.9,
+              "errorPpm": 96.1,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 3.374,
+              "fluxPpm": 112.0,
+              "errorPpm": 85.3,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 3.626,
+              "fluxPpm": -37.4,
+              "errorPpm": 88.0,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 3.876,
+              "fluxPpm": 89.3,
+              "errorPpm": 64.2,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 4.125,
+              "fluxPpm": -130.6,
+              "errorPpm": 88.8,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 4.375,
+              "fluxPpm": -97.2,
+              "errorPpm": 72.3,
+              "modelPpm": 0.0
+            },
+            {
+              "hours": 4.624,
+              "fluxPpm": 138.7,
+              "errorPpm": 100.8,
+              "modelPpm": -5.5
+            },
+            {
+              "hours": 4.876,
+              "fluxPpm": 2.4,
+              "errorPpm": 79.4,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 5.125,
+              "fluxPpm": -25.7,
+              "errorPpm": 91.5,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 5.375,
+              "fluxPpm": -5.2,
+              "errorPpm": 75.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 5.625,
+              "fluxPpm": 157.5,
+              "errorPpm": 74.9,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 5.874,
+              "fluxPpm": 66.6,
+              "errorPpm": 70.4,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 6.126,
+              "fluxPpm": -14.4,
+              "errorPpm": 83.4,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 6.375,
+              "fluxPpm": -228.1,
+              "errorPpm": 99.4,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 6.625,
+              "fluxPpm": -26.0,
+              "errorPpm": 75.0,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 6.875,
+              "fluxPpm": -90.7,
+              "errorPpm": 81.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 7.124,
+              "fluxPpm": -101.7,
+              "errorPpm": 98.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 7.376,
+              "fluxPpm": 47.1,
+              "errorPpm": 78.1,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 7.625,
+              "fluxPpm": -175.6,
+              "errorPpm": 83.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 7.875,
+              "fluxPpm": -74.1,
+              "errorPpm": 95.6,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 8.124,
+              "fluxPpm": 154.6,
+              "errorPpm": 80.3,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 8.374,
+              "fluxPpm": -19.9,
+              "errorPpm": 75.9,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 8.626,
+              "fluxPpm": -33.7,
+              "errorPpm": 73.5,
+              "modelPpm": -20.3
+            },
+            {
+              "hours": 8.839,
+              "fluxPpm": -113.8,
+              "errorPpm": 101.0,
+              "modelPpm": -20.3
             }
           ]
         }

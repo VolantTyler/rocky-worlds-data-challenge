@@ -521,6 +521,11 @@ def parse_args() -> argparse.Namespace:
         help="Measure GJ 3929 b from the JWST images (streams 6.5 GB, keeps 160 MB)",
     )
     parser.add_argument(
+        "--lhs1140b",
+        action="store_true",
+        help="Measure LHS 1140 b from the JWST images (streams 14 GB, keeps 90 MB)",
+    )
+    parser.add_argument(
         "--raw",
         action="store_true",
         help="Repeat the GJ 3929 b measurement from raw readouts (needs --images first; streams 33 GB)",
@@ -597,6 +602,18 @@ def main() -> None:
             sys.exit(1)
         path = write_image_fit()
         print(f"Wrote image fit: {path.relative_to(PROJECT_ROOT)}")
+
+    if args.lhs1140b:
+        from rocky_worlds_data_challenge import lhs1140b_fit
+        from rocky_worlds_data_challenge.photometry import download_images
+
+        try:
+            download_images(lhs1140b_fit.OBSERVATIONS)
+        except OSError as exc:
+            print(f"Image download failed: {exc}", file=sys.stderr)
+            sys.exit(1)
+        path = lhs1140b_fit.write_lhs1140b_fit()
+        print(f"Wrote LHS 1140 b fit: {path.relative_to(PROJECT_ROOT)}")
 
     if args.raw:
         from rocky_worlds_data_challenge.raw_check import download_raw, write_raw_check

@@ -31,6 +31,10 @@
     "ownEstimates": {
       "label": "How we made our LHS 1140 b estimates",
       "url": "https://github.com/VolantTyler/rocky-worlds-data-challenge/blob/main/docs/observation-stories.md"
+    },
+    "ownLhs": {
+      "label": "Our LHS 1140 b measurement, method and limits",
+      "url": "https://github.com/VolantTyler/rocky-worlds-data-challenge/blob/main/docs/lhs1140b-eclipse-fit.md"
     }
   },
   "overview": {
@@ -50,17 +54,18 @@
       },
       {
         "heading": "What we did",
-        "text": "NASA's Webb telescope made these observations for the Rocky Worlds program, and the data is public. The charts show the program team's cleaned-up data. For GJ 3929 b we went further back. We measured the star's brightness in the telescope images ourselves, then did it again from the detector's raw readouts."
+        "text": "NASA's Webb telescope made these observations for the Rocky Worlds program, and the data is public. The charts show the program team's cleaned-up data, except for the newest LHS 1140 b eclipse, which is ours. For both planets we also went further back and measured the star's brightness in the telescope images ourselves. For GJ 3929 b we did it a second time from the detector's raw readouts."
       },
       {
         "heading": "Where the story stands",
-        "text": "We found the heat of GJ 3929 b too, and our strength and timing agree with the archive's. One published paper puts the eclipse about 40 minutes earlier. We traced that difference to the step that turns raw readouts into images, but not yet to an exact cause. LHS 1140 b is a harder case: its star flared during two of the three visits, and its answer is still open."
+        "text": "We found the heat of GJ 3929 b too, and our strength and timing agree with the archive's. One published paper puts the eclipse about 40 minutes earlier. We traced that difference to the step that turns raw readouts into images, but not yet to an exact cause. LHS 1140 b is a harder case. Its star flared during two of the four visits, and all four together still don't show its heat clearly."
       }
     ],
     "sources": [
       "archive",
       "connors2026",
-      "ownFit"
+      "ownFit",
+      "ownLhs"
     ]
   },
   "targets": {
@@ -120,18 +125,19 @@
     "lhs1140b": {
       "basis": {
         "combinedPpm": null,
-        "ownPpm": null
+        "ownPpm": 49.2
       },
       "headline": "One of the best places to look for a habitable world, and still a mystery",
       "story": [
         "LHS 1140 b is 1.7 times as wide as Earth and orbits where liquid water could exist. It is too light for its size to be plain rock, so it may hold a lot of water. It is much cooler than GJ 3929 b, so its heat is harder to see.",
         "We estimate that a dark, airless version of this planet would dim the light by about 75 to 80 ppm. A shiny, icy surface, or air that spreads the heat around, would cut that to about 30."
       ],
-      "fits": "The three depths scatter widely, but a rough average is 91 ± 39 ppm. That is our own quick estimate, and it ignores the extra uncertainty from the flares. It fits an airless planet, and it does not rule out one with air.",
-      "helps": "A 2024 study worked out that three good eclipses could just reveal a dark, airless planet, and that an icy one would take about 19. These three visits are noisier than that ideal, which shows what stellar flares cost and why more eclipses are needed.",
-      "disagrees": "Nothing here settles the arguments about this planet. Two Webb studies in 2024 ruled out puffy hydrogen air and saw weak hints of heavier air, perhaps nitrogen. In 2026 a team using a ground-based telescope reported helium escaping from the planet, but four Webb observations show none. Our project has not made its own measurement of this planet yet.",
+      "fits": "We measured the starlight in the images ourselves and fitted four eclipses together. The answer is 49 ± 34 ppm. That sits between the two pictures, close enough to both that we can't choose. Our depths agree with the archive's for the three eclipses it has published, within the error bars.",
+      "helps": "We included a fourth eclipse, from December 2026, that the archive has no depth for yet. It is one of the two calm ones. The flares cost a lot: the two calm visits together pin the depth to about ± 37 ppm, while the two flare visits manage only ± 66. The program plans nine eclipses. If the rest are calm, that could be enough to tell dark rock from heat-spreading air.",
+      "disagrees": "Our visits pull in different directions. The two with flares average 148 ppm and the two calm ones 23, though the error bars are wide enough for that to be chance. Changing how we clean the data moves the combined answer from 37 to 139 ppm. We also assume the planet's orbit is a near-perfect circle. If it is slightly stretched, the eclipse could happen at another time, even outside these observations. The bigger arguments are open too. Two Webb studies in 2024 ruled out puffy hydrogen air and saw weak hints of heavier air, perhaps nitrogen. In 2026 a team using a ground-based telescope reported helium escaping from the planet, but four Webb observations show none.",
       "sources": [
         "archive",
+        "ownLhs",
         "damiano2024",
         "cadieux2024",
         "bennett2026",
@@ -220,16 +226,18 @@
       "ecl001": {
         "basis": {
           "version": "v1.0.1",
-          "ppm": 156.6
+          "ppm": 156.6,
+          "ownPpm": 165.0
         },
         "date": "July 10, 2026",
         "headline": "A promising dip, with a stellar flare right on top of it",
         "story": "Imagine listening for a whisper while someone sets off a firework. The star flared in the middle of the eclipse and brightened by about 1,500 ppm, roughly 20 times the signal we expect from the planet. The team modeled the flare and subtracted it to make this chart.",
-        "fits": "A dip of 157 ± 51 ppm points to real heat from the planet. It is deeper than the 75 to 80 ppm we estimate for a dark, airless world, but within about one and a half error bars of it.",
+        "fits": "A dip of 157 ± 51 ppm points to real heat from the planet. It is deeper than the 75 to 80 ppm we estimate for a dark, airless world, but within about one and a half error bars of it. We get 165 ± 75 ppm from the images, which agrees.",
         "helps": "It shows how active this star can be. That matters for the planet too, because flares can wear away an atmosphere.",
-        "disagrees": "It is about 180 ppm deeper than the next visit. The planet probably didn't change that much. The flare correction is a more likely suspect, but nobody has shown that yet.",
+        "disagrees": "It is about 180 ppm deeper than the archive's next visit. The planet probably didn't change that much. The flare is a more likely suspect. In our fits, a slightly faster or slower fade changes this depth by about 100 ppm, and the data can barely tell those fades apart.",
         "sources": [
           "archive",
+          "ownLhs",
           "cadieux2024",
           "ownEstimates"
         ]
@@ -237,16 +245,18 @@
       "ecl002": {
         "basis": {
           "version": "v1.0",
-          "ppm": -26.4
+          "ppm": -26.4,
+          "ownPpm": 72.8
         },
         "date": "August 4, 2026",
         "headline": "No dip found, just after an even bigger brightening",
         "story": "About 40 minutes before the eclipse began, the light jumped by about 1,800 ppm, probably another flare. The eclipse had to be measured on the fading tail of that jump, like judging a candle just after a camera flash.",
-        "fits": "The result, −26 ± 69 ppm, means no heat was detected. That would suit a cool day side, from air that spreads heat or a shiny surface. But the uncertainty is too wide to claim either.",
-        "helps": "Two big brightenings in two visits is useful to know. Anyone planning to watch this planet should expect to lose some data to its star.",
+        "fits": "The result, −26 ± 69 ppm, means no heat was detected. That would suit a cool day side, from air that spreads heat or a shiny surface. But the uncertainty is too wide to claim either. We get 73 ± 134 ppm, which is just as undecided.",
+        "helps": "Two big brightenings in two visits is useful to know. It also shows how a flare hides a planet. Our fits work about equally well with a flare that fades in 32 minutes and no dip at all, or one that fades in 64 minutes and a dip of 112 ppm.",
         "disagrees": "It pulls against the first visit's 157 ppm. A dark, airless planet at 75 to 80 ppm sits between them, about one and a half error bars from each.",
         "sources": [
           "archive",
+          "ownLhs",
           "cadieux2024",
           "ownEstimates"
         ]
@@ -254,16 +264,36 @@
       "ecl003": {
         "basis": {
           "version": "v1.0",
-          "ppm": 86.0
+          "ppm": 86.0,
+          "ownPpm": 69.8
         },
         "date": "November 11, 2026",
         "headline": "A calm star at last, but still a blurry answer",
         "story": "No flare had to be removed this time. Even so, the result is 86 ± 110 ppm. The error bar is bigger than the dip, so this could be real heat or nothing.",
-        "fits": "Its middle value is close to the 75 to 80 ppm we estimate for a dark, airless planet. With an error bar this wide, that match could easily be luck.",
+        "fits": "Its middle value is close to the 75 to 80 ppm we estimate for a dark, airless planet. With an error bar this wide, that match could easily be luck. We get 70 ± 53 ppm.",
         "helps": "Here the team let the eclipse time vary, where they had fixed it for the first two visits. That is more honest about what we don't know, and it is probably one reason the uncertainty is larger.",
-        "disagrees": "It contradicts neither of the other visits, because it is too uncertain to rule much out. Fitting all three together is the natural next step, and the archive has not published that yet.",
+        "disagrees": "It contradicts neither of the first two visits, because it is too uncertain to rule much out. Our error bar is about half the archive's, partly because we fix the eclipse time and they let it vary.",
         "sources": [
           "archive",
+          "ownLhs",
+          "cadieux2024",
+          "ownEstimates"
+        ]
+      },
+      "ecl004": {
+        "basis": {
+          "version": null,
+          "ppm": null,
+          "ownPpm": -20.3
+        },
+        "date": "December 6, 2026",
+        "headline": "The newest eclipse, with a calm star and no dip that we can see",
+        "story": "The archive has the images from this visit but no depth yet, so everything on this chart is our own work. The star behaved and the detector settled quickly. We found −20 ± 51 ppm, which means no heat detected. A depth below zero isn't physical. It is what noise can do when the real dip is small.",
+        "fits": "A small dip is what a cool day side would give, from air that spreads heat or a shiny, icy surface. We estimate about 30 ppm for those, about one error bar away.",
+        "helps": "It is one of the cleanest looks at this planet so far, and it pulls our combined answer down from 101 to 49 ppm. One calm visit can change the picture that much, so the planned extra eclipses matter.",
+        "disagrees": "A dark, airless planet at 75 to 80 ppm is about two error bars away. That is a hint against it, not proof. Nobody else has published a depth for this visit that we could find, so ours has not been checked independently.",
+        "sources": [
+          "ownLhs",
           "cadieux2024",
           "ownEstimates"
         ]
