@@ -26,17 +26,17 @@ class StoriesMatchDataTests(unittest.TestCase):
                 with self.subTest(target=target["id"], eclipse=eclipse["id"]):
                     basis = self.stories["eclipses"][target["id"]][eclipse["id"]]["basis"]
                     self.assertEqual(basis["version"], eclipse["version"])
-                    self.assertEqual(basis["ppm"], eclipse["publishedDepth"]["ppm"])
+                    self.assertEqual(basis["ppm"], (eclipse["publishedDepth"] or {}).get("ppm"))
 
     def test_eclipse_stories_match_our_own_visit_fits(self):
-        report = DATA.parents[2] / "data" / "reports" / "gj3929b_image_fit.json"
-        visits = json.loads(report.read_text(encoding="utf-8"))["eachVisit"]
-        for visit in visits:
-            if visit["method"] != "exponential":
-                continue
-            with self.subTest(eclipse=visit["id"]):
-                basis = self.stories["eclipses"]["gj3929b"][visit["id"]]["basis"]
-                self.assertEqual(basis["ownPpm"], visit["depthPpm"])
+        for target in ("gj3929b", "lhs1140b"):
+            report = DATA.parents[2] / "data" / "reports" / f"{target}_image_fit.json"
+            for visit in json.loads(report.read_text(encoding="utf-8"))["eachVisit"]:
+                if visit.get("method", "exponential") != "exponential":
+                    continue
+                with self.subTest(target=target, eclipse=visit["id"]):
+                    basis = self.stories["eclipses"][target][visit["id"]]["basis"]
+                    self.assertEqual(basis["ownPpm"], visit["depthPpm"])
 
     def test_every_story_has_all_parts_and_known_sources(self):
         observations = list(self.stories["targets"].values())

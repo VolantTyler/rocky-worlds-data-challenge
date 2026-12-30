@@ -10,7 +10,7 @@ The dashboard's "What does this mean?" buttons read `dashboard/src/data/stories.
 
 Use everyday words, give each number its uncertainty, and say so when a cause is only suspected.
 
-## Our two LHS 1140 b estimates
+## Our LHS 1140 b estimates
 
 These come from this project, not from a publication.
 
@@ -24,7 +24,11 @@ These come from this project, not from a publication.
 
 The star's brightness is uncertain by about 10%, and so are these depths.
 
-**Rough average.** Weighting the archive's three depths (156.6 ± 51.3, −26.4 ± 69.1 and 86 ± 110 ppm) by their uncertainties gives 91 ± 39 ppm. This is not a joint fit. It takes the flare corrections at face value.
+**Measured depths.** These come from `data/reports/lhs1140b_image_fit.json`; see [lhs1140b-eclipse-fit.md](lhs1140b-eclipse-fit.md). They replace an earlier rough average of the archive's three depths, 91 ± 39 ppm.
+
+## An eclipse the archive has not published
+
+The fourth LHS 1140 b eclipse is shown with our own depth and light curve. When the archive releases it, add it to `MAST_LIGHT_CURVES` in `phase1.py` and rerun `--download --summary`. The published version then replaces ours and the story test asks for an update.
 
 ## Per-visit numbers for GJ 3929 b
 

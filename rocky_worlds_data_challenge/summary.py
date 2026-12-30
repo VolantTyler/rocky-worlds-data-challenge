@@ -1,7 +1,8 @@
 """Summarize the MAST files for the dashboard.
 
 Published depths are copied from the Rocky Worlds team's catalogs. This project's
-own depth comes from the ``--images`` report, or else the ``--fit`` one.
+own depths come from its reports. An eclipse the archive has not published yet is
+shown with this project's own numbers.
 """
 
 from __future__ import annotations
@@ -13,6 +14,11 @@ from rocky_worlds_data_challenge import phase1
 
 BIN_MINUTES = 15
 PPM = 1e6
+# Our own measurements, best first.
+OWN_REPORTS = {
+    "GJ3929b": ("gj3929b_image_fit.json", "gj3929b_eclipse_fit.json"),
+    "LHS1140b": ("lhs1140b_image_fit.json",),
+}
 
 
 def _mast_file(observation: tuple[str, str, str], product: str) -> Path:
@@ -107,14 +113,20 @@ def build_dashboard_summary() -> dict[str, object]:
                 "eclipseCount": len(handle["visit"]),
             }
 
-    reports = [phase1.REPORTS_DIR / f"gj3929b_{kind}_fit.json" for kind in ("image", "eclipse")]
-    report = next((path for path in reports if path.exists()), None)
-    if report:
-        main = json.loads(report.read_text(encoding="utf-8"))["main"]
-        targets["GJ3929b"]["ownDepth"] = {
+    for target, names in OWN_REPORTS.items():
+        path = next((p for p in (phase1.REPORTS_DIR / name for name in names) if p.exists()), None)
+        if not path:
+            continue
+        report = json.loads(path.read_text(encoding="utf-8"))
+        main = report["main"]
+        targets[target]["ownDepth"] = {
             "ppm": main["depthPpm"],
             "errorPpm": max(main["minusPpm"], main["plusPpm"]),
         }
+        published = {eclipse["id"] for eclipse in targets[target]["eclipses"]}
+        targets[target]["eclipses"] += [
+            eclipse for eclipse in report.get("unpublishedEclipses", []) if eclipse["id"] not in published
+        ]
 
     return {
         "source": "https://archive.stsci.edu/hlsp/rocky-worlds",
